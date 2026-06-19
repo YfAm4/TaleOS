@@ -1,0 +1,1 @@
+[2026-06-18] [Gemini Pro] | Action: Implemented password/PIN hashing using hashlib SHA-256 with 16-byte random salt and plaintext fallback. | Files: backend/database.py, backend/main.py, backend/test_ws.py | Authority: User request b7805994-ce9c-4429-a481-a98d69ff6176

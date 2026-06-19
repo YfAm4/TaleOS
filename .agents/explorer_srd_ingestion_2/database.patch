@@ -1,0 +1,47 @@
+--- backend/database.py
++++ backend/database.py
+@@ -1,9 +1,12 @@
+ import sqlite3
++import os
+ from typing import Optional
+ 
+-DB_PATH = "taleos.db"
++# Dynamically set DB_PATH to be in the same folder as database.py
++BASE_DIR = os.path.dirname(os.path.abspath(__file__))
++DB_PATH = os.path.join(BASE_DIR, "taleos.db")
+ 
+ def init_db():
+     conn = sqlite3.connect(DB_PATH)
+     cursor = conn.cursor()
+     cursor.execute('''
+@@ -37,7 +40,29 @@
+     except sqlite3.OperationalError:
+         pass
+ 
++    # Spells Table (SRD Ingestion)
++    cursor.execute('''
++        CREATE TABLE IF NOT EXISTS spells (
++            id INTEGER PRIMARY KEY AUTOINCREMENT,
++            name TEXT UNIQUE NOT NULL,
++            level INTEGER NOT NULL,
++            school TEXT,
++            casting_time TEXT,
++            range TEXT,
++            components TEXT,
++            duration TEXT,
++            description TEXT
++        )
++    ''')
++
++    # Skills Table (SRD Ingestion)
++    cursor.execute('''
++        CREATE TABLE IF NOT EXISTS skills (
++            id INTEGER PRIMARY KEY AUTOINCREMENT,
++            name TEXT UNIQUE NOT NULL,
++            ability_score TEXT NOT NULL,
++            description TEXT
++        )
++    ''')
++
+     cursor.execute('''
+         CREATE TABLE IF NOT EXISTS world_state (

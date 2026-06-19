@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0f1117;
+  --color-surface: rgba(255, 255, 255, 0.03);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-accent-400: #9f4cf0;
+  --color-accent-500: #8a2be2;
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --shadow-glow: 0 0 15px rgba(138, 43, 226, 0.4);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-gray-200 antialiased overflow-hidden selection:bg-accent-500 selection:text-white;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(138, 43, 226, 0.08), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(76, 29, 149, 0.08), transparent 25%);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-surface backdrop-blur-md border border-border rounded-xl shadow-glass;
+  }
+  
+  .glass-button {
+    @apply px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white font-medium 
+           transition-all duration-300 hover:bg-white/10 hover:border-accent-400 
+           hover:shadow-glow focus:outline-none focus:ring-2 focus:ring-accent-500;
+  }
+  
+  .glass-input {
+    @apply w-full px-4 py-3 bg-black/40 border border-white/10 rounded-lg text-white 
+           transition-all duration-300 focus:outline-none focus:border-accent-500 
+           focus:shadow-glow focus:bg-black/60 placeholder-gray-500;
+  }
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}

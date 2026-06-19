@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+websockets
+pydantic
+google-genai
+pytest
+pytest-asyncio
+pytest-cov
+httpx
+psycopg2-binary
+python-dotenv

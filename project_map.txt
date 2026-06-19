@@ -1,0 +1,26 @@
+taleos/
+├── .agents/
+│   └── auditor_srd_ingestion_1_gen2/
+│       ├── .gitkeep
+│       ├── BRIEFING.md
+│       ├── ORIGINAL_REQUEST.md
+│       ├── plan.md
+│       ├── progress.md
+│       ├── session_index.md
+│       └── handoff.md (TBD)
+├── backend/
+│   ├── __pycache__/
+│   ├── database.py
+│   ├── engine/
+│   ├── fetch_srd.py
+│   ├── main.py
+│   ├── models.py
+│   ├── requirements.txt
+│   ├── taleos.db
+│   ├── test_srd.py
+│   ├── test_srd_verification.py
+│   └── venv/
+├── frontend/
+├── ORIGINAL_REQUEST.md
+├── project_map.txt
+└── task.md
