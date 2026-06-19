@@ -121,7 +121,7 @@ async def websocket_endpoint(websocket: WebSocket, client_id: str, pin: str = No
             return
             
         db_pin = row[0]
-        if not database.verify_pin(db_pin, pin):
+        if not verify_pin(db_pin, pin):
             await websocket.accept()
             await websocket.send_text('{"type": "system", "text": "Error: Unauthorized (PIN mismatch)."}')
             await websocket.close(code=4003)
